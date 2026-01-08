@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord - Alexandria</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <img src="library_logo.png" alt="Logo" class="sidebar-logo">
+                <h3>Alexandria</h3>
+            </div>
+
+            <ul class="nav-links">
+                <li class="active">
+                    <a href="books.html"><i class="fas fa-book"></i> Liste des Livres</a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-users"></i> Utilisateurs</a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-hand-holding-box"></i> Prêts</a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-exclamation-circle"></i> Pénalités</a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-chart-line"></i> Rapports</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Vue d'ensemble</h1>
+                <div class="user-info">
+                    <span>Administrateur</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <!-- Stats/Welcome Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="icon"><i class="fas fa-book-open"></i></div>
+                    <div class="info">
+                        <h3>1,245</h3>
+                        <p>Livres Total</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon"><i class="fas fa-user-friends"></i></div>
+                    <div class="info">
+                        <h3>850</h3>
+                        <p>Membres Actifs</p>
+                    </div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="icon"><i class="fas fa-clock"></i></div>
+                    <div class="info">
+                        <h3>12</h3>
+                        <p>Retards</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Placeholder -->
+            <div class="content-panel">
+                <h2>Rapports Récents</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Titre</th>
+                                <th>Emprunteur</th>
+                                <th>Date de Retour</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Les Misérables</td>
+                                <td>Jean Valjean</td>
+                                <td>2024-01-15</td>
+                                <td><span class="status active">En cours</span></td>
+                            </tr>
+                            <tr>
+                                <td>Le Petit Prince</td>
+                                <td>Antoine</td>
+                                <td>2023-12-28</td>
+                                <td><span class="status late">Retard</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

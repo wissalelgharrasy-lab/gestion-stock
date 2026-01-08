@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Livres - Alexandria</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <img src="library_logo.png" alt="Logo" class="sidebar-logo">
+                <h3>Alexandria</h3>
+            </div>
+
+            <ul class="nav-links">
+                <li class="active">
+                    <a href="books.html"><i class="fas fa-book"></i> Liste des Livres</a>
+                </li>
+                <li>
+                    <a href="dashboard.html"><i class="fas fa-home"></i> Vue d'ensemble</a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-users"></i> Utilisateurs</a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-hand-holding-box"></i> Prêts</a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-exclamation-circle"></i> Pénalités</a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-chart-line"></i> Rapports</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Nos Livres</h1>
+                <div class="user-info">
+                    <span>Administrateur</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <!-- Book Grid -->
+            <div class="book-grid">
+                <!-- Sample Books -->
+                <div class="book-card"
+                    onclick="openModal('Les Misérables', 'Victor Hugo', '1862', '25.00€', '5', 'En stock')">
+                    <img src="book_cover.png" alt="Book Cover" class="book-cover">
+                    <div class="book-info">
+                        <h4>Les Misérables</h4>
+                        <p>Victor Hugo</p>
+                    </div>
+                </div>
+
+                <div class="book-card" onclick="openModal('1984', 'George Orwell', '1949', '15.50€', '2', 'En stock')">
+                    <img src="book_cover.png" alt="Book Cover" class="book-cover">
+                    <div class="book-info">
+                        <h4>1984</h4>
+                        <p>George Orwell</p>
+                    </div>
+                </div>
+
+                <div class="book-card"
+                    onclick="openModal('Le Petit Prince', 'Antoine de St-Exupéry', '1943', '12.00€', '0', 'Indisponible')">
+                    <img src="book_cover.png" alt="Book Cover" class="book-cover">
+                    <div class="book-info">
+                        <h4>Le Petit Prince</h4>
+                        <p>A. de St-Exupéry</p>
+                    </div>
+                </div>
+
+                <div class="book-card"
+                    onclick="openModal('L\'Étranger', 'Albert Camus', '1942', '14.00€', '8', 'En stock')">
+                    <img src="book_cover.png" alt="Book Cover" class="book-cover">
+                    <div class="book-info">
+                        <h4>L'Étranger</h4>
+                        <p>Albert Camus</p>
+                    </div>
+                </div>
+
+                <div class="book-card" onclick="openModal('Dune', 'Frank Herbert', '1965', '22.00€', '3', 'En stock')">
+                    <img src="book_cover.png" alt="Book Cover" class="book-cover">
+                    <div class="book-info">
+                        <h4>Dune</h4>
+                        <p>Frank Herbert</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Structure -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img src="book_cover.png" alt="Book Detail Cover">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modal-title">Titre du Livre</h2>
+                    <p class="modal-author" id="modal-author">Auteur</p>
+                    <div class="detail-row">
+                        <span>Publication:</span> <span id="modal-date">Date</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Prix:</span> <span id="modal-price">Prix</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Exemplaires:</span> <span id="modal-stock">0</span>
+                    </div>
+                    <div class="detail-row status-row">
+                        <span>Statut:</span> <span id="modal-status" class="status-badge">Disponibilité</span>
+                    </div>
+                    <button class="action-btn">Modifier</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(title, author, date, price, stock, status, imageSrc) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-author').innerText = author;
+            document.getElementById('modal-date').innerText = date;
+            document.getElementById('modal-price').innerText = price;
+            document.getElementById('modal-stock').innerText = stock;
+            
+            // Update Modal Image
+            const imgElement = document.querySelector('.modal-image img');
+            if (imageSrc) {
+                imgElement.src = imageSrc;
+            } else {
+                // Fallback attempt to find the image from the clicked card if not passed?
+                // For simplicity, let's pass it in the onclick.
+            }
+
+            const statusElem = document.getElementById('modal-status');
+            statusElem.innerText = status;
+
+            if (status === 'Indisponible' || stock === '0') {
+                statusElem.className = 'status-badge unavailable';
+            } else {
+                statusElem.className = 'status-badge available';
+            }
+
+            document.getElementById('bookModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('bookModal').style.display = 'none';
+        }
+
+        // Close on outside click
+        window.onclick = function (event) {
+            const modal = document.getElementById('bookModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+
+</html>

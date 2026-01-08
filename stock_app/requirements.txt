@@ -1,0 +1,13 @@
+pandas
+streamlit
+scikit-learn
+statsmodels
+matplotlib
+seaborn
+plotly
+openpyxl
+xlsxwriter
+reportlab
+fpdf
+jinja2
+prophet
